@@ -2,24 +2,14 @@ import java.io.File;
 
 public class CalculateFolderSize {
 
-    File[] files;
-    long totalBytes;
-    long duration;
+    private File[] files;
+    private long totalBytes;
 
     public CalculateFolderSize(String folderPath) {
 
         File directory = new File(folderPath);
         this.files = directory.listFiles();
-
-        long startTime = System.nanoTime();
-
         calculateSize(files);
-
-        long endTime = System.nanoTime();
-
-        duration = (endTime - startTime) / 1000000;
-
-        printInfo();
 
     }
 
@@ -37,7 +27,7 @@ public class CalculateFolderSize {
         }
     }
 
-    public void printInfo() {
+    public void printInfo(long duration) {
         String formatrule = "%-20d %10d%n";
         System.out.printf("%-20s %10s%n", "Duration (ms)", "Total Size (kb)");
         System.out.println("-".repeat(31));
