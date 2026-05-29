@@ -16,7 +16,8 @@ public class CalculateFolderSize {
         calculateSize(files);
 
         long endTime = System.nanoTime();
-        duration = endTime - startTime;
+
+        duration = (endTime - startTime) / 1000000;
 
         printInfo();
 
@@ -30,15 +31,17 @@ public class CalculateFolderSize {
                 calculateSize(curDir);
             } else {
                 long size = file.length();
-                System.out.println(file.getName() + " " + size);
+                //System.out.println(file.getName() + " " + size);
                 totalBytes += size;
             }
         }
     }
 
     public void printInfo() {
-        System.out.println("Total Size (Bytes) : " + totalBytes);
-        System.out.println("Duration: " + duration);
+        String formatrule = "%-20d %10d%n";
+        System.out.printf("%-20s %10s%n", "Duration (ms)", "Total Size (kb)");
+        System.out.println("-".repeat(31));
+        System.out.printf(formatrule, duration, totalBytes);
     }
 
     //    public int returnFileSize(String fileName) {
