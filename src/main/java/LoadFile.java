@@ -2,17 +2,25 @@ public class LoadFile {
 
     public static void main(String[] args) {
 
-       String filename = ".";
+        String filename = ".";
 
-       long startTime = System.nanoTime();
+        CalculateFolderSize l = new CalculateFolderSize(filename);
 
-       CalculateFolderSize l = new CalculateFolderSize(filename);
+        int avrIndx = 20;
+        long average = 0;
 
-       long endTime = System.nanoTime();
+        for (int i = 0; i <= avrIndx; i++) {
 
-       long duration = endTime - startTime;
+            long startTime = System.nanoTime();
+            l.returnSize();
+            long endTime = System.nanoTime();
+            long duration = endTime - startTime;
+            average += duration;
 
-       l.printInfo(duration / 1000000);
+        }
+
+        average = average / avrIndx + 1;
+        l.printInfo(average / 1000000);
 
     }
 }

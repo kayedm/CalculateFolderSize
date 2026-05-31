@@ -9,29 +9,36 @@ public class CalculateFolderSize {
 
         File directory = new File(folderPath);
         this.files = directory.listFiles();
-        calculateSize(files);
 
+    }
+
+    public void returnSize() {
+        totalBytes = 0;
+        calculateSize(files);
     }
 
     public void calculateSize(File[] files) {
 
-        for(File file : files) {
-            if(file.isDirectory()) {
+        if(files == null) {
+            return;
+        }
+
+        for (File file : files) {
+            if (file.isDirectory()) {
                 File[] curDir = new File(file.getPath()).listFiles();
                 calculateSize(curDir);
             } else {
                 long size = file.length();
-                //System.out.println(file.getName() + " " + size);
                 totalBytes += size;
             }
         }
     }
 
-    public void printInfo(long duration) {
+    public void printInfo(long averageDur) {
         String formatrule = "%-20d %10d%n";
-        System.out.printf("%-20s %10s%n", "Duration (ms)", "Total Size (kb)");
+        System.out.printf("%-20s %10s%n", "Average Duration (ms)", "Total Size (kb)");
         System.out.println("-".repeat(31));
-        System.out.printf(formatrule, duration, totalBytes);
+        System.out.printf(formatrule, averageDur, totalBytes);
     }
 
     //    public int returnFileSize(String fileName) {
