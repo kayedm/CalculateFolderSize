@@ -6,10 +6,10 @@ public class LoadFile {
 
         CalculateFolderSize l = new CalculateFolderSize(filename);
 
-        int avrIndx = 20;
+        int runs = 20;
         long average = 0;
 
-        for (int i = 0; i <= avrIndx; i++) {
+        for (int i = 0; i < runs; i++) {
 
             long startTime = System.nanoTime();
             l.returnSize();
@@ -19,7 +19,7 @@ public class LoadFile {
 
         }
 
-        average = average / avrIndx + 1;
+        average = average / runs;
         l.printInfo(average / 1000000);
 
     }
